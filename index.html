@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Heart Diary 💜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&family=Pattaya&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kuromi-purple: #9b6dff;
+            --deep-purple: #824dff;
+            --soft-pink: #ffcce5;
+            --bg-color: #fcf8ff;
+            --text-black: #2d2d2d;
+        }
+        body { margin: 0; padding: 0; font-family: 'Mitr', sans-serif; background-color: var(--bg-color); color: var(--text-black); overflow-x: hidden; cursor: url('https://cur.cursors-4u.net/symbols/sym-9/sym833.cur'), auto; }
+        .cursor-trail { position: fixed; pointer-events: none; z-index: 10000; font-size: 10px; animation: trailFade 1s forwards; }
+        @keyframes trailFade { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(2) translateY(-20px); } }
+        .flower { position: fixed; top: -10%; z-index: 1000; pointer-events: none; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; text-align: center; position: relative; }
+        header { padding: 50px 20px; background: white; border-radius: 40px; box-shadow: 0 15px 35px rgba(155, 109, 255, 0.1); margin-top: 60px; border: 4px dashed var(--soft-pink); position: relative; transition: 0.3s; }
+        .kuromi-gif { width: 110px; position: absolute; top: -85px; right: 10px; z-index: 10; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        h1 { font-family: 'Pattaya', sans-serif; color: var(--kuromi-purple); font-size: 2.5rem; margin: 10px 0 5px; }
+        .booster-section { margin: 30px 0; padding: 25px; background: #fff; border-radius: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.03); border-bottom: 5px solid var(--soft-pink); }
+        #booster-text { font-weight: 500; color: var(--kuromi-purple); min-height: 55px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; transition: 0.5s; line-height: 1.6; }
+        .btn-boost { background: linear-gradient(135deg, var(--kuromi-purple), var(--deep-purple)); color: white; border: none; padding: 15px 35px; border-radius: 50px; font-family: 'Mitr', sans-serif; font-weight: 500; font-size: 1.1rem; cursor: pointer; transition: 0.3s; margin-top: 15px; box-shadow: 0 5px 20px rgba(155, 109, 255, 0.4); }
+        .btn-boost:hover { transform: translateY(-3px) scale(1.05) rotate(-2deg); }
+        .diary-card { background: white; margin: 25px 0; padding: 25px; border-radius: 25px; border-left: 8px solid var(--kuromi-purple); box-shadow: 0 8px 20px rgba(0,0,0,0.02); text-align: left; transition: 0.3s; }
+        .diary-card:hover { transform: translateX(5px); }
+        .diary-header { display: flex; align-items: center; margin-bottom: 10px; }
+        .diary-icon { font-size: 1.8rem; margin-right: 15px; }
+        .diary-title-grp { flex: 1; }
+        .diary-date { font-size: 0.8rem; color: var(--deep-purple); font-weight: 500; }
+        .diary-title { font-weight: 500; color: var(--kuromi-purple); font-size: 1.25rem; margin: 2px 0 0; }
+        .diary-body { line-height: 1.8; color: #4a4a4a; margin: 15px 0 0; }
+        .highlight { color: var(--kuromi-purple); font-weight: 500; border-bottom: 2px solid var(--soft-pink); }
+        .media-card { background: white; margin: 30px 0; padding: 25px; border-radius: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.03); border-top: 5px solid var(--kuromi-purple); }
+        .frame-photo { width: 100%; height: 280px; background: #eee; border-radius: 20px; overflow: hidden; margin-top: 15px; border: 4px solid var(--soft-pink); }
+        .frame-photo img { width: 100%; height: 100%; object-fit: cover; }
+        footer { margin: 50px 0; font-size: 0.85rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+    <div id="flower-container"></div>
+    <div class="container">
+        <header>
+            <img src="https://media.tenor.com/79_u6vF5Z7IAAAAj/kuromi-dance.gif" class="kuromi-gif" alt="Kuromi">
+            <h1>Dear Praewa 🌸</h1>
+            <p>บันทึกความห่วงใยที่ชั้นตั้งใจเขียนให้แกอ่านนะ</p>
+        </header>
+
+        <div class="booster-section">
+            <div id="booster-text">ถ้าวันนี้แกเหนื่อยหรือเจอเรื่องแย่ๆ... <br>ลองกดปุ่มรับพลังงานความรักดูนะ 💜</div>
+            <button class="btn-boost" onclick="giveEncouragement(event)">กดรับพลังงานฮีลใจ ✨</button>
+        </div>
+
+        <div class="diary-card">
+            <div class="diary-header">
+                <span class="diary-icon">☁️</span>
+                <div class="diary-title-grp">
+                    <div class="diary-date">Today's Check</div>
+                    <h2 class="diary-title">วันนี้แกเป็นไงมั่ง? เหนื่อยมั้ย?</h2>
+                </div>
+            </div>
+            <div class="diary-body">
+                <p>ชั้นรู้นะว่าวันนี้แกพยายามอย่างเต็มที่แล้ว และแกก็ผ่านมันมาได้แบบเก่งสุดๆ เลย ถ้าเหนื่อยก็พักบ้างนะ <span class="highlight">ชั้นมองแกเสมอ</span> มีความสุขเยอะๆนะคนเก่ง</p>
+            </div>
+        </div>
+
+        <div class="diary-card">
+            <div class="diary-header">
+                <span class="diary-icon">🍚</span>
+                <div class="diary-title-grp">
+                    <div class="diary-date">Care Diary</div>
+                    <h2 class="diary-title">กินข้าวครบมื้อรึป่าว?</h2>
+                </div>
+            </div>
+            <div class="diary-body">
+                <p>ห่วงแกที่สุดเลยนะ <span class="highlight">อย่าลืมดูแลตัวเองด้วยนะ</span> กินข้าวให้ตรงเวลา ดื่มน้ำเยอะๆ แกน่ะสำคัญที่สุดในโลกสำหรับชั้นนะ ห้ามปล่อยให้ตัวเองหิวเด็ดขาดเลย!</p>
+            </div>
+        </div>
+
+        <div class="diary-card">
+            <div class="diary-header">
+                <span class="diary-icon">☀️</span>
+                <div class="diary-title-grp">
+                    <div class="diary-date">Smile Check</div>
+                    <h2 class="diary-title">วันนี้มีความสุขไหม?</h2>
+                </div>
+            </div>
+            <div class="diary-body">
+                <p>อยากเห็นแกยิ้มกว้างๆ ในทุกวันนะ ถ้าวันนี้ยิ้มไม่ออก ไม่เป็นไรนะ พรุ่งนี้ค่อยเอาใหม่ <span class="highlight">กินข้าวให้อร่อยๆนะครับ</span> พักผ่อนให้เต็มที่นะ ชั้นเป็นกำลังใจให้เสมอ!</p>
+            </div>
+        </div>
+
+        <div class="diary-card" style="border-left-color: #ff85b3; background: linear-gradient(135deg, #fff 80%, #fff0f7);">
+            <div class="diary-header">
+                <span class="diary-icon">🌸</span>
+                <div class="diary-title-grp">
+                    <div class="diary-date" style="color:#ff85b3;">April 2026 ✨</div>
+                    <h2 class="diary-title" style="color:#ff85b3;">สวัสดีเดือนเมษาของแกนะ!</h2>
+                </div>
+            </div>
+            <div class="diary-body">
+                <p>เดือนใหม่มาแล้ว ขอให้เดือนเมษาของแกเต็มไปด้วยแต่สิ่งดีๆ นะ <span class="highlight">ขอให้แกมีแต่ความสุข สุขภาพแข็งแรง</span> และทุกอย่างที่แกตั้งใจไว้ขอให้สำเร็จได้ดังใจหวังเลยนะ 🌷</p>
+            </div>
+        </div>
+
+        <div class="media-card">
+            <span class="diary-icon">📸</span>
+            <strong>รูปถ่ายที่ชั้นชอบ (รูปคู่แรกของเรา)</strong>
+            <div class="frame-photo">
+                <img src="IMG_20260124_205538.jpg" alt="Our Memory">
+            </div>
+            <p style="font-size: 0.95rem; margin-top: 15px; color: #555; font-style: italic;">"รอยยิ้มของแกคือความสดใสของชั้นเสมอนะ"</p>
+        </div>
+
+        <div class="media-card" style="background: rgba(155, 109, 255, 0.05);">
+            <span class="diary-icon">🎵</span>
+            <strong>เพลงนี้ฟังแล้วคิดถึงแกจัง</strong>
+            <div style="margin-top:15px; border-radius:12px; overflow:hidden;">
+                <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+                    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/gelouyanzouban/2jglvu662jdv&color=%239b6dff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+                    style="border-radius:12px">
+                </iframe>
+            </div>
+        </div>
+
+        <footer>
+            <p>รักแกที่สุดในโลกกกกกก <br> สร้างโดยคนที่รักแก 🌸 เมษายน 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.1) return;
+            const heart = document.createElement('div');
+            heart.innerHTML = ['💜','🌸','✨'][Math.floor(Math.random()*3)];
+            heart.className = 'cursor-trail';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        const quotes = [
+            "เหนื่อยไหมแก... พักผ่อนบ้างนะ ชั้นเป็นห่วง 💜",
+            "แกเก่งที่สุดแล้ว อย่ากดดันตัวเองนะ ✨",
+            "อยากกอดแกแน่นๆ ให้ความเหนื่อยหายไปเลย 🫂",
+            "ยิ้มหน่อยนะคนสวย... ยิ้มของแกคือความสดใสของชั้นนะ 😊",
+            "วันนี้แกเก่งมากแล้ว พรุ่งนี้ค่อยลุยใหม่ ชั้นอยู่ข้างแกเสมอ"
+        ];
+
+        function giveEncouragement(e) {
+            const textElement = document.getElementById('booster-text');
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            textElement.style.opacity = 0;
+            setTimeout(() => {
+                textElement.innerText = randomQuote;
+                textElement.style.opacity = 1;
+            }, 200);
+            for(let i=0; i<10; i++) { createParticle(e.clientX, e.clientY); }
+        }
+
+        function createFlower() {
+            const icons = ['🌸','🌷','✨','💜'];
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerText = icons[Math.floor(Math.random()*icons.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 4 + 's';
+            flower.style.fontSize = Math.random() * 10 + 15 + 'px';
+            document.getElementById('flower-container').appendChild(flower);
+            setTimeout(() => flower.remove(), 6000);
+        }
+        setInterval(createFlower, 500);
+
+        function createParticle(x, y) {
+            const p = document.createElement('div');
+            p.innerText = '💜';
+            p.style.position = 'fixed';
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.pointerEvents = 'none';
+            document.body.appendChild(p);
+            const destinationX = (Math.random() - 0.5) * 300;
+            const destinationY = (Math.random() - 0.5) * 300;
+            p.animate([
+                { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                { transform: `translate(${destinationX}px, ${destinationY}px) scale(0)`, opacity: 0 }
+            ], { duration: 1000, easing: 'ease-out' }).onfinish = () => p.remove();
+        }
+    </script>
+</body>
+</html>
